@@ -1,0 +1,42 @@
+name: Agents' Physical Gaokao task proposal
+description: Propose a physical-world agent task or submit a task package for review.
+title: "[APG task] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Please describe the task in English or Chinese and keep held-out answers, private data, and reference solutions out of the issue. The organizers can coordinate the handoff on [Discord](https://discord.gg/JPbFVPrW2).
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Submission stage / 提交阶段
+      options:
+        - Task idea / 任务构想
+        - Task package ready for review / 已有任务包
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Task title / 任务名称
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: Physical task and interface / 物理任务与操作界面
+      description: What must the agent do, and what can it see and control?
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Success criteria and verifier / 成功条件与验证方法
+      description: How will the verifier measure the physical outcome? Describe a plausible failure.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproducibility and trial evidence / 复现方式与试验依据
+      description: Describe setup, a clean reset and any trial results. For a finished task, include shareable evidence or a pull request reference.
