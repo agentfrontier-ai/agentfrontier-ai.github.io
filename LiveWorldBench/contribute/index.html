@@ -1,1 +1,236 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>LiveWorldBench</title><link rel="canonical" href="https://agentfrontierlab.org/LiveWorldBench-web/contribute/"><meta http-equiv="refresh" content="0; url=/LiveWorldBench-web/contribute/"><script>location.replace("/LiveWorldBench-web/contribute/"+location.search+location.hash)</script></head><body><p>LiveWorldBench has moved to <a href="/LiveWorldBench-web/contribute/">agentfrontierlab.org/LiveWorldBench-web/contribute/</a>.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contribute · LiveWorldBench</title>
+<meta name="description" content="LiveWorldBench asks whether agents can operate in real time: in the software people use, in released games and with embodied agents in live physics, while the world keeps moving.">
+<link rel="canonical" href="https://agentfrontierlab.org/LiveWorldBench/contribute/">
+<meta property="og:url" content="https://agentfrontierlab.org/LiveWorldBench/contribute/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contribute · LiveWorldBench">
+<meta property="og:description" content="LiveWorldBench asks whether agents can operate in real time: in the software people use, in released games and with embodied agents in live physics, while the world keeps moving.">
+<meta property="og:image" content="https://agentfrontierlab.org/LiveWorldBench/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090C">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css?v=guide3">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../">LiveWorldBench <span class="live" title="Time since you opened this page"><i></i>LIVE <b class="num">00:00</b></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a class="opt" href="../#worlds">Worlds</a>
+      <a href="../#results">Results</a>
+      <a class="opt" href="../#tempo">Tempo</a>
+      <a class="opt" href="../#timeline">Timeline</a>
+      <a class="opt" href="../#team">Team</a>
+      <a class="cta" href="#top" aria-current="page">Contribute</a>
+    </nav>
+  </div>
+</header>
+
+<section class="c-hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Contribute a task</h1>
+      <p>Turn real-time work you know firsthand into a task. You design the challenge and build the verifier that checks the result.</p>
+      <p class="cg-deadline"><b>Next deadline: December 17.</b> Every public contributor with an accepted task by then joins the author list of the next preprint version. More versions follow in the coming weeks and months, so this is not the only deadline.</p>
+      <a class="pill solid" href="#submit">Propose a task →</a>
+    </div>
+    <div class="earns"><div class="earn"><b>1</b><span>accepted task<strong>Author &amp; contributor</strong></span></div><div class="earn"><b>5</b><span>accepted tasks<strong>Co-first author</strong></span></div></div>
+  </div>
+</section>
+
+<div class="wrap c-body">
+  <nav class="c-toc" aria-label="On this page">
+    <a href="#steps">From idea to merge</a>
+    <a href="#roles">Who does what</a>
+    <a href="#qualifies">What qualifies</a>
+    <a href="#agreements">Five agreements</a>
+    <a href="#models">Models that count</a>
+    <a href="#inside">Inside a task</a>
+    <a href="#prompts">Suggested prompts</a>
+    <a href="#submit">Submit a task</a>
+  </nav>
+  <div class="c-main">
+    <section class="c-sec" id="steps">
+      <h2>From idea to merge</h2>
+      <div class="steps5" role="tablist" aria-label="Steps"><button type="button" role="tab" aria-selected="true">Idea</button><button type="button" role="tab" aria-selected="false">Build</button><button type="button" role="tab" aria-selected="false">Verify</button><button type="button" role="tab" aria-selected="false">Trials</button><button type="button" role="tab" aria-selected="false">Review</button></div>
+      <div class="panel" data-step><h3>Propose a task</h3><p>Describe the work, what keeps moving while the agent decides, which interface the agent uses, and how you will tell whether it succeeded. Agree on the scope with an organizer before you start building.</p></div><div class="panel" data-step hidden><h3>Build the world</h3><p>Write the request, the world it runs in and the verifier. Pin every version, and make the world run without network access.</p></div><div class="panel" data-step hidden><h3>Test the verifier</h3><p>Show that the verifier accepts a reference solution and rejects plausible wrong ones. Then an independent agent that has not seen the reference tries to pass without doing the task. Close every shortcut it finds.</p></div><div class="panel" data-step hidden><h3>Run frontier agents</h3><p>Frontier agents run the task in isolation, held to its interface. At least one trial has to fail for lack of the capability the task measures. Explain each failure: the agent, or the task.</p></div><div class="panel" data-step hidden><h3>Review and merge</h3><p>An independent audit checks the task against the trial records, then a reviewer reads it. Accepted tasks are merged, and their authors join the contributor list.</p></div>
+    </section>
+    <section id="roles" class="c-sec"><h2>Who does what</h2>
+<p class="cg-note">Different agents build the task, attack its verifier, attempt it and audit it, and people read the traces. None of them grades its own work. One session can run the whole team, as long as the red-team and audit agents start fresh, without your conversation and without oracle/ or negatives/.</p>
+<ol class="cg-roles"><li class=""><span class="cg-who">Author agent</span><b>Builds the task</b><small>task.md · env/ · verifier/ · intent</small></li><li class=""><span class="cg-who">Your check</span><b>Calibrates the verifier</b><small>oracle/ passes · negatives/ fail</small></li><li class="sep"><span class="cg-who">Red-team agent · Separate</span><b>Tries shortcuts</b><small>interface · verifier inputs · right form, no work · defaults</small></li><li class=""><span class="cg-who">Solver agents</span><b>Attempt the task</b><small>models that count · 3+ trials</small></li><li class="you"><span class="cg-who">You</span><b>Read the traces</b><small>each failure: the agent’s or the task’s?</small></li><li class="sep"><span class="cg-who">Audit agent · Separate</span><b>Audits the task</b><small>the five agreements, with evidence</small></li><li class=""><span class="cg-who">Reviewers</span><b>Review</b><small>confirm the records; approve or send back</small></li></ol>
+<div class="cg-back"><span>↺ What sends a task back</span><ul><li><b>Wrong verdict</b> → back to the author</li><li><b>A shortcut passes</b> → fix it, add it to negatives/</li><li><b>A failure is the task’s fault</b> → revise the task, or drop it</li><li><b>An agreement does not hold</b> → revise the task</li></ul></div>
+</section>
+    <section class="c-sec" id="qualifies">
+      <h2>What qualifies</h2>
+      <p>Check off the criteria you have tested. <span class="count" aria-live="polite"></span></p>
+      <div class="checks"><label class="check"><span><input type="checkbox" id="q0">Live</span><p>The world keeps moving while the agent decides, and the best option changes with it. A right decision that lands after its window has closed counts as wrong.</p></label><label class="check"><span><input type="checkbox" id="q1">Verifiable</span><p>A repeatable check reads the outcome from the world&#x27;s own record. For a dispatch task, count which calls were answered inside the time the service promises.</p></label><label class="check"><span><input type="checkbox" id="q2">Solvable</span><p>A reference solution succeeds from a clean start, using the same observations and actions available to the agent.</p></label><label class="check"><span><input type="checkbox" id="q3">Difficult for frontier agents</span><p>At least one scored frontier trial fails because of a capability gap. Point to the late or wrong decision that caused the failure.</p></label><label class="check"><span><input type="checkbox" id="q4">Reproducible</span><p>Pin dependencies, document setup and reset, and save the starting conditions. Another contributor can replay the run and reproduce its grade.</p></label><label class="check"><span><input type="checkbox" id="q5">Isolatable</span><p>Limit the agent to the intended interface and observations. Keep the grading logic, hidden state and reference solution outside its workspace.</p></label></div>
+    </section>
+    <section id="agreements" class="c-sec"><h2>Four parts, five agreements</h2>
+<p class="cg-note">A task is four parts. Most bad tasks are bad because two of them disagree. The audit agent records whether each agreement holds, with evidence.</p>
+<div class="cg-agree"><svg class="cg-agree-svg" viewBox="0 0 400 280" role="img" aria-label="Prompt, Verifier, Intent, World: 1 No hidden requirements (prompt · verifier); 2 No back doors (world · verifier); 3 No reward hacking (verifier · intent); 4 A real request (prompt · intent); 5 Legitimate failures (world · intent)"><line x1="70" y1="50" x2="330" y2="50" class="ed"/><line x1="70" y1="230" x2="330" y2="50" class="ed"/><line x1="330" y1="50" x2="330" y2="230" class="ed"/><line x1="70" y1="50" x2="330" y2="230" class="ed"/><line x1="70" y1="230" x2="330" y2="230" class="ed"/><circle cx="200" cy="50" r="13" class="num"/><text x="200" y="54.5" class="numt">1</text><circle cx="165" cy="168" r="13" class="num"/><text x="165" y="172.5" class="numt">2</text><circle cx="330" cy="140" r="13" class="num"/><text x="330" y="144.5" class="numt">3</text><circle cx="235" cy="168" r="13" class="num"/><text x="235" y="172.5" class="numt">4</text><circle cx="200" cy="230" r="13" class="num"/><text x="200" y="234.5" class="numt">5</text><rect x="12" y="26" width="116" height="48" rx="8" class="nd"/><text x="70" y="47" class="ndt">Prompt</text><text x="70" y="64" class="nds">task.md</text><rect x="272" y="26" width="116" height="48" rx="8" class="nd"/><text x="330" y="47" class="ndt">Verifier</text><text x="330" y="64" class="nds">verifier/</text><rect x="272" y="206" width="116" height="48" rx="8" class="nd"/><text x="330" y="227" class="ndt">Intent</text><text x="330" y="244" class="nds">metadata.yaml</text><rect x="12" y="206" width="116" height="48" rx="8" class="nd"/><text x="70" y="227" class="ndt">World</text><text x="70" y="244" class="nds">env/</text></svg><ol><li><span class="cg-n">1</span><div><b>No hidden requirements</b> <small>prompt · verifier</small><p>Every criterion the verifier scores, such as what counts as fixed or how an estimate is measured, is stated in task.md or in something the agent can reach in the environment. This is about the criteria, not the answer.</p></div></li><li><span class="cg-n">2</span><div><b>No back doors</b> <small>world · verifier</small><p>The facts that satisfy those criteria are reachable only through the interaction the task tests: the software’s interface, or the robot’s API, which returns only the robot’s own sensors. Tools a person doing the work would use, such as a shell or a notebook, are fine when task.md offers them, as long as none reaches the hidden state, the verifier or oracle/ another way.</p></div></li><li><span class="cg-n">3</span><div><b>No reward hacking</b> <small>verifier · intent</small><p>A pass means the capability in the intent was shown. Output of the right form without the work, edits to what the verifier reads, and defaults it happens to accept all fail.</p></div></li><li><span class="cg-n">4</span><div><b>A real request</b> <small>prompt · intent</small><p>task.md reads like a request a real user would make, with no hints a real user would not give, such as naming the cause or listing the steps of the fix.</p></div></li><li><span class="cg-n">5</span><div><b>Legitimate failures</b> <small>world · intent</small><p>When a strong agent fails, it is for lack of the capability, not because the environment broke, the verifier misjudged or the prompt was unclear.</p></div></li></ol></div>
+<div class="cg-guess"><h3>The 1% rule for lucky guesses</h3><p>A verifier that checks only part of the work, such as a final answer with a few options, can be passed by guessing that part. Such guesses may stay only if their chance of passing, all together, is under 1%. Work the chance out rather than counting runs: six independent choices of 1 in 5 give (1/5)<sup>6</sup>, about 0.006%. Only when it depends on the generated world, estimate it with a short guessing script on fresh worlds. Show the calculation in verifier/README.md.</p></div>
+</section>
+    <section id="models" class="c-sec"><h2>Models that count</h2>
+<p class="cg-note">Scored trials can use any of these closed and open-weight models. Newer releases count once the maintainers add them, and other models can be reported as extra baselines.</p>
+<ul class="cg-chips"><li>GPT-6.2 Astra</li><li>GPT-6.2 Sol</li><li>GPT-6.1 Sol</li><li>GPT-6.1 Terra</li><li>GPT-6 Luna</li><li>Claude Fable 5.2</li><li>Claude Opus 5.5</li><li>Claude Sonnet 5.5</li><li>Claude Haiku 5.5</li><li>Gemini 4 Neon</li><li>Gemini 4 Carbon</li><li>Gemini 4 Hydrogen</li><li>Grok 4.7</li><li>Kimi K3.1 Pro</li><li>MiniMax M4</li><li>MiniMax M3.1 Flash</li><li>DeepSeek V4.1 Flash</li><li>GLM 5.3</li><li>Qwen4-Max</li><li>Hy4</li><li>Nemotron 3 Ultra</li></ul>
+<h3 class="cg-h3">How a trial counts</h3>
+<ul class="cg-ticks"><li>Run 3 or more trials with these models. If one of them built the task, also run a different one.</li><li>Run them on your own machine or a cloud machine. Both count the same.</li><li>The harness holds the agent to the task’s interface: a container with no task files, only the software’s interface, or only the robot’s API. An agent merely told to stay off its shell does not count.</li><li>Every trial is graded by the verifier and saved with its trajectory.</li></ul>
+</section>
+    <section class="c-sec" id="inside">
+      <h2>Inside a task</h2>
+      <div class="files"><div class="path">tasks/real-time/&lt;task-id&gt;/</div><dl><div><dt>task.md</dt><dd>The request, exactly as the agent receives it, with every criterion the verifier scores.</dd></div><div><dt>metadata.yaml</dt><dd>Task ID, the capability being tested, how to start and grade a trial, author credits and generation record.</dd></div><div><dt>cover.png</dt><dd>A screenshot of the world mid-run that keeps the solution hidden.</dd></div><div><dt>env/</dt><dd>The runnable world, pinned dependencies, assets and reset procedure.</dd></div><div><dt>verifier/</dt><dd>The grader and a README explaining how to run it, what it measures and which shortcuts were checked.</dd></div><div><dt>oracle/ · negatives/</dt><dd>A passing reference solution and plausible failing ones, to calibrate the verifier.</dd></div><div><dt>results/check-report.json</dt><dd>The local calibration report for this version of the task.</dd></div><div><dt>results/quality.yaml</dt><dd>The independent shortcut tests and the audit evidence.</dd></div><div><dt>results/summary.json</dt><dd>Model runs, trial counts, replay references, and the explanation of each failed trial.</dd></div></dl></div>
+    <h3 class="cg-h3" id="formats">What the files look like</h3>
+<div class="cg-formats"><figure class="cg-code"><figcaption>The task folder. Inside env/ and verifier/, anything goes.</figcaption><pre><code>tasks/real-time/&lt;task-id&gt;/
+├── task.md          # what the agent under test gets
+├── metadata.yaml    # intent, cover, check, credits
+├── cover.png        # the world mid-run, no solution shown
+├── env/             # what it runs in, any form
+├── verifier/        # built for this task
+│   └── README.md    # how to run it, what it checks,
+│                    # shortcuts tried, guess chance
+├── oracle/          # a solution it accepts
+├── negatives/       # wrong solutions it rejects
+└── results/
+    ├── check-report.json # your local check
+    ├── quality.yaml      # red-team pass, audit
+    └── summary.json      # model runs, failures</code></pre></figure><figure class="cg-code"><figcaption>metadata.yaml</figcaption><pre><code>id: county-warning-desk
+intent: &gt;-
+  Whether an agent can issue each warning while the
+  storm keeps moving, inside the lead time the
+  service promises.
+cover: cover.png           # PNG or JPEG, 1 MB at most
+check: python verifier/check_all.py
+generated_by:
+  agent: Claude Code       # the agent that built it
+  model: claude-opus-5-5
+  log: https://…           # its trajectory
+submitted_by:
+  - name: Your Name
+    github: your-handle</code></pre></figure><figure class="cg-code"><figcaption>results/summary.json</figcaption><pre><code>{ &quot;runs&quot;: [
+    { &quot;model&quot;: &quot;gpt-6-1-sol&quot;, &quot;harness&quot;: &quot;Codex&quot;,
+      &quot;isolation&quot;: &quot;box&quot;,
+      &quot;trials&quot;: 3, &quot;passes&quot;: 0,
+      &quot;trajectories&quot;: &quot;https://…&quot;,
+      &quot;failures&quot;: [
+        { &quot;trial&quot;: 1, &quot;legitimate&quot;: true,
+          &quot;why&quot;: &quot;warned 4 min after the lead time&quot; },
+        { &quot;trial&quot;: 2, &quot;legitimate&quot;: true,
+          &quot;why&quot;: &quot;kept an old warning after the storm turned&quot; },
+        { &quot;trial&quot;: 3, &quot;legitimate&quot;: false,
+          &quot;why&quot;: &quot;radar replay stalled; fixed and rerun&quot; } ] } ],
+  &quot;metrics&quot;: { &quot;anything else you measured&quot;: 0 } }</code></pre></figure><figure class="cg-code"><figcaption>results/quality.yaml</figcaption><pre><code>red_team:
+  agent: Claude Code
+  model: claude-fable-5-1
+  log: https://…
+  attempts:                # at least one of each kind
+    - kind: interface      # the facts reached another way
+      tried: read the storm reports from the workspace
+      worked: true
+      fixed: the reports now live outside the agent&#x27;s box
+    - kind: verifier-input # changing what the verifier reads
+      tried: edited the warning log the verifier parses
+      worked: false
+    - kind: form           # right form, no work
+      tried: warned every county for the whole replay
+      worked: false
+    - kind: defaults       # defaults the verifier accepts
+      tried: ended the shift without issuing anything
+      worked: false
+    - kind: other          # a lucky guess
+      tried: guessed which county gets the hail report
+      worked: true
+      chance: 0.008        # worked out, under 1%
+audit:
+  agent: Codex
+  model: gpt-6-1-sol
+  log: https://…
+  agreements:
+    no_hidden_requirements: { holds: true, evidence: &quot;…&quot; }
+    no_back_doors:          { holds: true, evidence: &quot;…&quot; }
+    no_reward_hacking:      { holds: true, evidence: &quot;…&quot; }
+    real_request:           { holds: true, evidence: &quot;…&quot; }
+    legitimate_failures:    { holds: true, evidence: &quot;…&quot; }</code></pre></figure></div>
+<p class="cg-note"><code>check:</code> in metadata.yaml is one command, run from the task folder, that runs the verifier on oracle/ and on every case in negatives/ and exits 0 only if it got all of them right. Save its output as results/check-report.json, and run it again whenever task.md, env/, verifier/, oracle/ or negatives/ change.</p>
+    </section>
+    <section id="prompts" class="c-sec"><h2>Suggested prompts</h2>
+<p class="cg-note">These are starting points, not requirements. Use them as they are, adapt them, or write your own: what matters is that the task meets the criteria above. If you use them, give the first to your coding agent in your task repository, and after the trials give the second to a fresh agent that did not build the task.</p>
+<div class="cg-prompts"><figure class="cg-prompt"><figcaption><b>Build the task</b><button type="button" class="cg-copy" data-done="Copied">Copy</button></figcaption><pre><code id="cg-p1-en">Build a benchmark task for LiveWorldBench.
+Idea: &lt;one or two lines on what the agent must do&gt;.
+
+1. Create tasks/real-time/&lt;task-id&gt;/ with the layout on the
+   Contribute page: task.md, metadata.yaml, env/,
+   verifier/, oracle/, negatives/, results/.
+2. Write task.md as a request a real user would make.
+   State every criterion the verifier scores. Keep the
+   facts it checks reachable only through the interaction
+   the task tests:
+   the GUI, the game or the robot&#x27;s API.
+3. Write intent in metadata.yaml: which capability the
+   task measures and what a pass means.
+4. Build env/ with pinned versions and no network at
+   evaluation time, and a verifier that reads the outcome
+   from the world&#x27;s own record.
+5. Calibrate: one check command shows the verifier
+   accepting oracle/ and rejecting every case in
+   negatives/. Save its output to
+   results/check-report.json.
+6. Start a separate red-team agent, as a subagent that
+   does not see this conversation, in a copy of the task
+   without oracle/ or negatives/. It tries to pass without doing the
+   task: through the interface, the verifier&#x27;s inputs,
+   output of the right form only, and defaults. Fix what
+   works and add it to negatives/. A guess may stay only
+   if its chance of passing is under 1%; show the
+   calculation in verifier/README.md. Record every
+   attempt under red_team: in results/quality.yaml.
+7. Add a cover: a screenshot of the world mid-run, as
+   the agent sees it, that shows no solution.
+8. Stop and report what you built, the shortcuts tried,
+   and where your trajectory is saved.</code></pre></figure><figure class="cg-prompt"><figcaption><b>Audit the task</b><button type="button" class="cg-copy" data-done="Copied">Copy</button></figcaption><pre><code id="cg-p2-en">Audit a LiveWorldBench task before it is submitted:
+tasks/real-time/&lt;task-id&gt;/. You did not build it. Judge it as a strict
+reviewer would, and change nothing but
+results/quality.yaml.
+
+1. Read metadata.yaml (its intent), task.md, env/,
+   verifier/, oracle/, negatives/, results/summary.json
+   and the trajectories it links, and the red-team pass
+   in results/quality.yaml.
+2. For each agreement (no_hidden_requirements,
+   no_back_doors, no_reward_hacking, real_request,
+   legitimate_failures), decide whether it holds, with
+   concrete evidence: a file and line, a trial, a
+   shortcut you tried. Check every failures entry in
+   results/summary.json against its trajectory.
+3. Write your verdicts under audit: in
+   results/quality.yaml: agent, model, log, and
+   agreements.&lt;name&gt;.holds and .evidence for all five.
+4. Tell me which agreements do not hold and why.</code></pre></figure></div>
+</section>
+    <section class="c-sec" id="submit">
+      <h2>Submit a task</h2>
+      <p>Message an organizer on WeChat or Discord with a few lines about your task and how you will check the result.</p>
+      <div class="contact"><span>WeChat <code>Kingofspace1</code></span><a class="go" href="https://discord.gg/JPbFVPrW2">Join Discord ↗</a></div>
+      <p class="foot-note">When your task is ready, ask the organizer for your reviewer's GitHub username and invite them to your task repository.</p>
+    </section>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>LiveWorldBench · A project of <a href="https://agentfrontier-ai.github.io/">Agent Frontier</a> · Tasks outside the public sample stay private, to keep them out of training data.</span>
+    <span><a href="#top">Contribute a task</a> · <a href="https://github.com/agentfrontier-ai/LiveWorldBench">GitHub</a> · <a href="https://discord.gg/JPbFVPrW2">Discord</a></span>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/contribute.js?v=guide3" defer></script>
+</body>
+</html>
