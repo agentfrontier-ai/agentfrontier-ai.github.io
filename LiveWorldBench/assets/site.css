@@ -188,7 +188,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 }
 @media (max-width: 720px){ .chart text{font-size:21px} .chart .val{font-size:23px} .chart .xl{font-size:21px} .card{padding:16px} }
 
-/* ---------- round 3: credit with the Agent Frontier mark, hiring band, leaderboard, timeline, contribute page ---------- */
+/* ---------- round 3: credit with the Agent Frontier mark, submission notice, leaderboard, timeline, contribute page ---------- */
 .credit{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15.5px;color:var(--soft);text-decoration:none}
 .credit img{flex:none;width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.28)}
 .credit strong{font-weight:650;color:var(--fg)}
@@ -201,12 +201,11 @@ a.chip:hover{border-color:var(--fg);color:var(--fg)}
 .nav-links a.cta:hover{background:#fff;color:#0A0B0E}
 .wall{grid-template-columns:repeat(4, minmax(0, 1fr))}
 
-.hire{display:block;background:var(--accent-bg);border-block:1px solid rgba(109,179,255,.35);color:var(--fg);text-decoration:none}
-.hire .wrap{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding-block:16px}
-.hire b{font-size:19px;font-weight:700;letter-spacing:-.015em}
-.hire span{flex:1 1 20em;color:var(--soft);font-size:16px}
-.hire i{font-style:normal;font-size:20px;color:var(--accent)}
-.hire:hover b{text-decoration:underline;text-underline-offset:4px}
+.notice{display:block;background:var(--accent-bg);border-block:1px solid rgba(109,179,255,.35);color:var(--fg);text-decoration:none}
+.notice .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:16px}
+.notice b{font-size:clamp(16px,2vw,19px);font-weight:700;letter-spacing:-.015em}
+.notice svg{flex:none;color:var(--accent)}
+.notice:hover b{text-decoration:underline;text-underline-offset:4px}
 
 /* leaderboard: one row per configuration, each in its maker's colour */
 .lb{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
@@ -406,4 +405,3 @@ a.chip:hover{border-color:var(--fg);color:var(--fg)}
 .aff-mod svg{width:20px;height:20px}
 @keyframes aff-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.aff-track{animation:none;width:auto;justify-content:center}.aff ul[aria-hidden],.aff li.dup{display:none}.aff ul{flex-wrap:wrap;justify-content:center;row-gap:12px}.aff-clip{-webkit-mask-image:none;mask-image:none}}
-.hire em{font-style:normal;font-weight:650;color:var(--accent);white-space:nowrap}
